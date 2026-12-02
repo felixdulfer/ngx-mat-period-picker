@@ -1,3 +1,10 @@
+## [0.22.5](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.4...v0.22.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** sync lockfile with @typescript-eslint/parser 8.74.0 ([cdf9d38](https://github.com/felixdulfer/ngx-mat-period-picker/commit/cdf9d386d4978089ec8d8b05b9708d15855b6f37))
+
 ## [0.22.4](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.3...v0.22.4) (2026-11-27)
 
 
