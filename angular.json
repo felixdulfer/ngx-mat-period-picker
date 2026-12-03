@@ -178,7 +178,7 @@
     }
   },
   "cli": {
-    "analytics": "393f24d4-f6fe-4f28-9491-0da0e37aecaa"
+    "analytics": false
   },
   "schematics": {
     "@schematics/angular:component": {

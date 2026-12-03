@@ -252,8 +252,11 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
     this.setCurrentStartYearForYear(targetYear);
   }
 
+  private cachedMonths: string[] | null = null;
+
   get months(): string[] {
-    return this.monthLabelService.getShortMonthLabels();
+    // locale is fixed per instance, so the labels can be computed once
+    return (this.cachedMonths ??= this.monthLabelService.getShortMonthLabels());
   }
 
   get years(): number[] {

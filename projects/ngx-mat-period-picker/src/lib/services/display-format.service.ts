@@ -41,13 +41,4 @@ export class DisplayFormatService {
       month: 'long',
     });
   }
-
-  /**
-   * Format year only for display
-   * @param year Year number
-   * @returns Formatted year string
-   */
-  formatYearDisplay(year: number): string {
-    return year.toString();
-  }
 }
