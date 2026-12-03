@@ -1,3 +1,11 @@
+## [0.22.8](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.7...v0.22.8) (2026-12-03)
+
+
+### Bug Fixes
+
+* dispose picker overlay on destroy and sync end control on present writevalue ([#69](https://github.com/felixdulfer/ngx-mat-period-picker/issues/69)) ([970edfe](https://github.com/felixdulfer/ngx-mat-period-picker/commit/970edfecd543e1384eeed4bafb3da5b373293c1a))
+* enforce min/max year limits in picker and forward them from the field ([#68](https://github.com/felixdulfer/ngx-mat-period-picker/issues/68)) ([2f19106](https://github.com/felixdulfer/ngx-mat-period-picker/commit/2f191068d91cb6ff77cd8f25a7c0004da6f4cef1))
+
 ## [0.22.7](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.6...v0.22.7) (2026-12-03)
 
 
