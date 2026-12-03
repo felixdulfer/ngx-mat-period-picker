@@ -185,6 +185,10 @@ export class YearMonthFieldComponent implements ControlValueAccessor {
       pickerRef.instance.setBaseYear(this.baseYear());
     }
 
+    // Forward year limits to the dialog (inputs can't be bound through a portal)
+    pickerRef.setInput('minYear', this.minYear());
+    pickerRef.setInput('maxYear', this.maxYear());
+
     // Subscribe to onChange to handle value updates
     pickerRef.instance.registerOnChange((value: YearMonth | null) => {
       // Only update if the value has actually changed

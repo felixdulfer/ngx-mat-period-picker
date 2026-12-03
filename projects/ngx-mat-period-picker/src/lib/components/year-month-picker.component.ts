@@ -257,15 +257,21 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
   }
 
   get years(): number[] {
+    const minYear = this.minYear() || DEFAULT_MIN_YEAR;
+    const maxYear = this.maxYear() || DEFAULT_MAX_YEAR;
     const years: number[] = [];
     for (let i = 0; i < this.yearsPerPage; i++) {
-      years.push(this.currentStartYear + i);
+      const year = this.currentStartYear + i;
+      if (year >= minYear && year <= maxYear) {
+        years.push(year);
+      }
     }
     return years;
   }
 
   get rangeLabel(): string {
-    return `${this.currentStartYear} - ${this.currentStartYear + this.yearsPerPage - 1}`;
+    const years = this.years;
+    return `${years[0]} - ${years[years.length - 1]}`;
   }
 
   canGoPrev(): boolean {
@@ -310,22 +316,19 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
     // We want to find the start year of the interval that contains the target year
     // For example: year 2030 should be in interval 2028-2039, so currentStartYear should be 2028
     const minYear = this.minYear() || DEFAULT_MIN_YEAR;
+    const maxYear = this.maxYear() || DEFAULT_MAX_YEAR;
 
     // Find the interval that contains the target year
-    // We want the year to be within the interval [startYear, startYear + yearsPerPage - 1]
-    // Let's find the correct interval by checking which interval contains the year
     let newStartYear = minYear;
-
-    // Find the interval that contains the target year
     while (newStartYear + this.yearsPerPage <= year) {
       newStartYear += this.yearsPerPage;
     }
 
-    // Ensure the new start year is within valid bounds
-    const maxYear = this.maxYear() || DEFAULT_MAX_YEAR;
-    if (newStartYear + this.yearsPerPage <= maxYear) {
-      this.currentStartYear = newStartYear;
+    // The last page may be partial: clamp so the page never starts past maxYear
+    if (newStartYear + this.yearsPerPage - 1 > maxYear) {
+      newStartYear = Math.max(minYear, maxYear - this.yearsPerPage + 1);
     }
+    this.currentStartYear = newStartYear;
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
@@ -343,6 +346,9 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
 
   selectYear(year: number) {
     if (this.presentValue()) return;
+    const minYear = this.minYear() || DEFAULT_MIN_YEAR;
+    const maxYear = this.maxYear() || DEFAULT_MAX_YEAR;
+    if (year < minYear || year > maxYear) return;
 
     const currentValue = this.valueSignal();
 
