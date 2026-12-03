@@ -122,21 +122,19 @@ describe('YearMonthFieldComponent', () => {
   });
 
   describe('ControlValueAccessor implementation', () => {
-    it('should handle onChange registration correctly', () => {
+    it('should register the onChange callback', () => {
       const onChangeSpy = jest.fn();
       component.registerOnChange(onChangeSpy);
-
-      // Test that onChange is called when value changes
-      const testValue = { year: 2023, month: 6 };
-      component.writeValue(testValue);
-      expect(component.valueSignal()).toEqual(testValue);
+      expect(component['onChange']).toBe(onChangeSpy);
     });
 
-    it('should handle onTouched registration correctly', () => {
+    it('should register the onTouched callback', () => {
       const onTouchedSpy = jest.fn();
       component.registerOnTouched(onTouchedSpy);
+      expect(component['onTouched']).toBe(onTouchedSpy);
+    });
 
-      // Test that onTouched is called when value changes
+    it('should update valueSignal on writeValue', () => {
       const testValue = { year: 2023, month: 6 };
       component.writeValue(testValue);
       expect(component.valueSignal()).toEqual(testValue);
@@ -175,15 +173,6 @@ describe('YearMonthFieldComponent', () => {
   });
 
   describe('Input signals', () => {
-    it('should have default values for input signals', () => {
-      expect(component.label()).toBe('Select Year/Month');
-      expect(component.placeholder()).toBe('Click to select');
-      expect(component.disabled()).toBe(false);
-      expect(component.presentLabel()).toBe('Present');
-      expect(component.presentValue()).toBe(false);
-      expect(component.showPresentToggle()).toBe(false);
-    });
-
     it('should have default values for input signals', () => {
       expect(component.label()).toBe('Select Year/Month');
       expect(component.placeholder()).toBe('Click to select');
