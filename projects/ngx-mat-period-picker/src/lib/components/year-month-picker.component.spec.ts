@@ -99,13 +99,13 @@ describe('YearMonthPickerComponent', () => {
       component.registerOnChange(onChangeSpy);
 
       // Initially no selection
-      expect(component.hasValidSelection()).toBe(false);
+      expect(component.hasValue()).toBe(false);
 
       // Select a year
       component.selectYear(2024);
 
       // Should now have valid selection (year only)
-      expect(component.hasValidSelection()).toBe(true);
+      expect(component.hasValue()).toBe(true);
       expect(component.valueSignal()).toEqual({ year: 2024, month: null });
     });
 
@@ -117,7 +117,7 @@ describe('YearMonthPickerComponent', () => {
       component.selectYear(2024);
 
       expect(component.valueSignal()).toBeNull();
-      expect(component.hasValidSelection()).toBe(false);
+      expect(component.hasValue()).toBe(false);
       expect(onChangeSpy).toHaveBeenCalledWith(null);
     });
 
@@ -150,7 +150,7 @@ describe('YearMonthPickerComponent', () => {
       component.selectMonth(8);
 
       expect(component.valueSignal()).toEqual({ year: 2023, month: null });
-      expect(component.hasValidSelection()).toBe(true); // Still valid because year is selected
+      expect(component.hasValue()).toBe(true); // Still valid because year is selected
       expect(onChangeSpy).toHaveBeenCalledWith({ year: 2023, month: null });
     });
   });
@@ -208,38 +208,38 @@ describe('YearMonthPickerComponent', () => {
   describe('Validation and state', () => {
     it('should check if has valid selection with year and month', () => {
       component.writeValue({ year: 2023, month: 6 });
-      expect(component.hasValidSelection()).toBe(true);
+      expect(component.hasValue()).toBe(true);
     });
 
     it('should check if has valid selection with year only (month null)', () => {
       component.writeValue({ year: 2023, month: null });
-      expect(component.hasValidSelection()).toBe(true);
+      expect(component.hasValue()).toBe(true);
     });
 
     it('should check if has valid selection with year only (month undefined)', () => {
       component.writeValue({ year: 2023, month: undefined as any });
-      expect(component.hasValidSelection()).toBe(true);
+      expect(component.hasValue()).toBe(true);
     });
 
     it('should not have valid selection when no value is set', () => {
       component.writeValue(null);
-      expect(component.hasValidSelection()).toBe(false);
+      expect(component.hasValue()).toBe(false);
     });
 
     it('should not have valid selection when year is null', () => {
       component.writeValue({ year: null as any, month: 6 });
-      expect(component.hasValidSelection()).toBe(false);
+      expect(component.hasValue()).toBe(false);
     });
 
     it('should not have valid selection when year is undefined', () => {
       component.writeValue({ year: undefined as any, month: 6 });
-      expect(component.hasValidSelection()).toBe(false);
+      expect(component.hasValue()).toBe(false);
     });
 
     it('should have valid selection when present is true', () => {
       component.writeValue(null);
       component.setPresentValue(true);
-      expect(component.hasValidSelection()).toBe(true);
+      expect(component.hasValue()).toBe(true);
     });
 
     it('should check if has changes', () => {
