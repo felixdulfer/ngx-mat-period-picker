@@ -16,6 +16,9 @@ import { CommonModule } from '@angular/common';
 import { YearMonth } from '../types';
 import { MonthLabelService } from '../services/month-label.service';
 
+const DEFAULT_MIN_YEAR = 1900;
+const DEFAULT_MAX_YEAR = 2100;
+
 @Component({
   selector: 'ngx-mat-year-month-picker-dialog',
   standalone: true,
@@ -101,7 +104,7 @@ import { MonthLabelService } from '../services/month-label.service';
         <button
           matButton="filled"
           (click)="ok()"
-          [disabled]="disabled() || !hasValidSelection()"
+          [disabled]="disabled() || !hasValue()"
         >
           {{ okLabel() }}
         </button>
@@ -266,11 +269,11 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
   }
 
   canGoPrev(): boolean {
-    return this.currentStartYear > (this.minYear() || 1900);
+    return this.currentStartYear > (this.minYear() || DEFAULT_MIN_YEAR);
   }
 
   canGoNext(): boolean {
-    const maxYear = this.maxYear() || 2100;
+    const maxYear = this.maxYear() || DEFAULT_MAX_YEAR;
     return this.currentStartYear + this.yearsPerPage <= maxYear;
   }
 
@@ -306,7 +309,7 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
     // Calculate which interval this year belongs to
     // We want to find the start year of the interval that contains the target year
     // For example: year 2030 should be in interval 2028-2039, so currentStartYear should be 2028
-    const minYear = this.minYear() || 1900;
+    const minYear = this.minYear() || DEFAULT_MIN_YEAR;
 
     // Find the interval that contains the target year
     // We want the year to be within the interval [startYear, startYear + yearsPerPage - 1]
@@ -319,7 +322,7 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
     }
 
     // Ensure the new start year is within valid bounds
-    const maxYear = this.maxYear() || 2100;
+    const maxYear = this.maxYear() || DEFAULT_MAX_YEAR;
     if (newStartYear + this.yearsPerPage <= maxYear) {
       this.currentStartYear = newStartYear;
     }
@@ -413,11 +416,6 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
 
   setClearLabel(label: string): void {
     this._clearLabel.set(label);
-  }
-
-  hasValidSelection(): boolean {
-    const value = this.valueSignal();
-    return !!(value && value.year) || this.presentValue();
   }
 
   hasValue(): boolean {
