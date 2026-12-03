@@ -1,3 +1,10 @@
+## [0.22.7](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.6...v0.22.7) (2026-12-03)
+
+
+### Bug Fixes
+
+* **year-month-field:** honor disabled state from forms and align width rule ([#65](https://github.com/felixdulfer/ngx-mat-period-picker/issues/65)) ([8706b8a](https://github.com/felixdulfer/ngx-mat-period-picker/commit/8706b8ae91a083ecacf92d40949c43b510765539))
+
 ## [0.22.6](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.5...v0.22.6) (2026-12-03)
 
 
