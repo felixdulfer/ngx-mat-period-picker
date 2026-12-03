@@ -1,3 +1,11 @@
+## [0.22.6](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.5...v0.22.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* **locale:** keep current locale on partial config updates ([#67](https://github.com/felixdulfer/ngx-mat-period-picker/issues/67)) ([f1092f6](https://github.com/felixdulfer/ngx-mat-period-picker/commit/f1092f649e01d89e79f5d599e852334cba1c3372))
+* **period-picker:** emit present toggle changes and drop unused imports ([#64](https://github.com/felixdulfer/ngx-mat-period-picker/issues/64)) ([0a82504](https://github.com/felixdulfer/ngx-mat-period-picker/commit/0a82504edf3c669fb56c6543e85f3cc16b53fd53))
+
 ## [0.22.5](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.4...v0.22.5) (2026-12-02)
 
 
