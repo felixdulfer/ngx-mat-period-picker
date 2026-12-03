@@ -260,8 +260,21 @@ describe('PeriodPickerComponent', () => {
       component.onPresentValueChange(false);
 
       expect(component.form.get('present')?.value).toBe(false);
-      // Do not assert enabled state; focus on value
+      expect(component.form.get('end')?.enabled).toBe(true);
       expect(component.form.get('end')?.value).toBeNull();
+    });
+
+    it('should emit updated period when present is toggled off', () => {
+      const onChangeSpy = jest.fn();
+      component.registerOnChange(onChangeSpy);
+
+      component.form.get('present')?.setValue(true);
+      onChangeSpy.mockClear();
+      component.onPresentValueChange(false);
+
+      expect(onChangeSpy).toHaveBeenCalledWith(
+        expect.objectContaining({ isPresent: false }),
+      );
     });
   });
 

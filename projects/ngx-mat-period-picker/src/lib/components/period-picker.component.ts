@@ -10,11 +10,9 @@ import {
   NG_VALUE_ACCESSOR,
   FormGroup,
   FormControl,
-  FormsModule,
+  ReactiveFormsModule,
 } from '@angular/forms';
 import { YearMonthFieldComponent } from './year-month-field.component';
-import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
 import { Period } from '../types';
 
 @Component({
@@ -104,12 +102,7 @@ import { Period } from '../types';
       multi: true,
     },
   ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    YearMonthFieldComponent,
-  ],
+  imports: [ReactiveFormsModule, YearMonthFieldComponent],
 })
 export class PeriodPickerComponent implements ControlValueAccessor {
   startLabel = input<string>('Start Period');
@@ -217,7 +210,7 @@ export class PeriodPickerComponent implements ControlValueAccessor {
   }
 
   onPresentValueChange(present: boolean) {
-    this.form.get('present')?.setValue(present, { emitEvent: false });
-    // The form.valueChanges subscription will handle the change emission
+    // Emit so the present subscription re-enables/disables end and valueChanges emits the new Period
+    this.form.get('present')?.setValue(present);
   }
 }
