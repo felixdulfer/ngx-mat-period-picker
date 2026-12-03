@@ -106,6 +106,15 @@ describe('LocaleService', () => {
       expect(service.shouldUseConfiguredLocale()).toBe(true); // Default unchanged
     });
 
+    it('should keep the current locale when a partial update omits it', () => {
+      service.setLocaleConfig({ locale: 'it-IT' });
+
+      service.setLocaleConfig({ useConfiguredLocale: false });
+
+      expect(service.getLocale()).toBe('it-IT');
+      expect(service.shouldUseConfiguredLocale()).toBe(false);
+    });
+
     it('should return effective locale as undefined when useConfiguredLocale is false', () => {
       service.setLocaleConfig({
         locale: 'ja-JP',

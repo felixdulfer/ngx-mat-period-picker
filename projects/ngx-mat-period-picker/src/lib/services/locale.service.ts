@@ -48,7 +48,12 @@ export class LocaleService {
    * @param config The locale configuration to use
    */
   setLocaleConfig(config: Partial<LocaleConfig>): void {
-    this.config = { ...this.defaultConfig, ...config };
+    // Same merge rule as the constructor: a partial config must not reset the locale
+    this.config = {
+      ...this.defaultConfig,
+      ...config,
+      locale: config.locale ?? this.config.locale,
+    };
   }
 
   /**
