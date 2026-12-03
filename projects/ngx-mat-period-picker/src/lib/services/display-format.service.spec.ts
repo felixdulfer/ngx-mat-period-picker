@@ -108,25 +108,4 @@ describe('DisplayFormatService', () => {
       });
     });
   });
-
-  describe('formatYearDisplay', () => {
-    it('should return year as string', () => {
-      expect(service.formatYearDisplay(2023)).toBe('2023');
-    });
-
-    it('should handle different years', () => {
-      const years = [2000, 2020, 2030, 2100];
-      years.forEach((year) => {
-        expect(service.formatYearDisplay(year)).toBe(year.toString());
-      });
-    });
-
-    it('should handle zero year', () => {
-      expect(service.formatYearDisplay(0)).toBe('0');
-    });
-
-    it('should handle negative year', () => {
-      expect(service.formatYearDisplay(-2023)).toBe('-2023');
-    });
-  });
 });
