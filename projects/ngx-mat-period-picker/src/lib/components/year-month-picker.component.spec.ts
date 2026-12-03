@@ -183,6 +183,54 @@ describe('YearMonthPickerComponent', () => {
     });
   });
 
+  describe('Year limits', () => {
+    it('should not show years beyond maxYear on a partial last page', () => {
+      fixture.componentRef.setInput('maxYear', 2100);
+      component.currentStartYear = 2100;
+
+      expect(component.years).toEqual([2100]);
+      expect(component.canGoNext()).toBe(false);
+    });
+
+    it('should not show years below minYear on a partial first page', () => {
+      fixture.componentRef.setInput('minYear', 1905);
+      component.currentStartYear = 1900;
+
+      expect(component.years[0]).toBe(1905);
+      expect(component.years).toHaveLength(7); // 1905..1911
+    });
+
+    it('should open on a page containing maxYear when writing the max year', () => {
+      fixture.componentRef.setInput('maxYear', 2100);
+      component.writeValue({ year: 2100, month: null });
+
+      expect(component.years).toContain(2100);
+      expect(component.years.every((y) => y <= 2100)).toBe(true);
+    });
+
+    it('should ignore selecting a year beyond maxYear', () => {
+      fixture.componentRef.setInput('maxYear', 2030);
+      const onChangeSpy = jest.fn();
+      component.registerOnChange(onChangeSpy);
+
+      component.selectYear(2031);
+
+      expect(component.valueSignal()).toBeNull();
+      expect(onChangeSpy).not.toHaveBeenCalled();
+    });
+
+    it('should ignore selecting a year below minYear', () => {
+      fixture.componentRef.setInput('minYear', 2000);
+      const onChangeSpy = jest.fn();
+      component.registerOnChange(onChangeSpy);
+
+      component.selectYear(1999);
+
+      expect(component.valueSignal()).toBeNull();
+      expect(onChangeSpy).not.toHaveBeenCalled();
+    });
+  });
+
   describe('Present value handling', () => {
     it('should toggle present value', () => {
       const onChangeSpy = jest.fn();

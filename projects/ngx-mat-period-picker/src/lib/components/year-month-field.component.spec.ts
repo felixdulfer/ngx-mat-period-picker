@@ -108,6 +108,46 @@ describe('YearMonthFieldComponent', () => {
       expect(component.isDisabled()).toBe(false);
     });
 
+    it('should forward minYear and maxYear to the picker dialog', () => {
+      fixture.componentRef.setInput('minYear', 2000);
+      fixture.componentRef.setInput('maxYear', 2030);
+
+      const setInputSpy = jest.fn();
+      const fakePickerRef = {
+        setInput: setInputSpy,
+        instance: {
+          writeValue: jest.fn(),
+          setPresentLabel: jest.fn(),
+          setPresentValue: jest.fn(),
+          setShowPresentToggle: jest.fn(),
+          setOkLabel: jest.fn(),
+          setClearLabel: jest.fn(),
+          setBaseYear: jest.fn(),
+          registerOnChange: jest.fn(),
+          presentValueChange: { subscribe: jest.fn() },
+          cancelClicked: { subscribe: jest.fn() },
+          okClicked: { subscribe: jest.fn() },
+          getCurrentValue: jest.fn(),
+        },
+      };
+      const mockOverlayRef = {
+        attach: jest.fn().mockReturnValue(fakePickerRef),
+        backdropClick: jest.fn().mockReturnValue({ subscribe: jest.fn() }),
+        keydownEvents: jest.fn().mockReturnValue({ subscribe: jest.fn() }),
+        dispose: jest.fn(),
+      };
+      jest.spyOn(component['overlay'], 'create').mockReturnValue(mockOverlayRef as any);
+
+      const event = new MouseEvent('click');
+      Object.defineProperty(event, 'currentTarget', {
+        value: document.createElement('div'),
+      });
+      component.openPicker(event);
+
+      expect(setInputSpy).toHaveBeenCalledWith('minYear', 2000);
+      expect(setInputSpy).toHaveBeenCalledWith('maxYear', 2030);
+    });
+
     it('should close existing picker before opening new one', () => {
       const mockEvent = new MouseEvent('click');
       const closeSpy = jest.spyOn(
