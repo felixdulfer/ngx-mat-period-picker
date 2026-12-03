@@ -210,5 +210,20 @@ describe('YearMonthFieldComponent', () => {
     it('should not dispose when no overlay exists', () => {
       expect(() => component['closePicker']()).not.toThrow();
     });
+
+    it('should dispose the overlay on destroy', () => {
+      const mockOverlayRef = {
+        dispose: jest.fn(),
+        attach: jest.fn(),
+        backdropClick: jest.fn().mockReturnValue({ subscribe: jest.fn() }),
+        keydownEvents: jest.fn().mockReturnValue({ subscribe: jest.fn() })
+      };
+      component['overlayRef'] = mockOverlayRef as any;
+
+      component.ngOnDestroy();
+
+      expect(mockOverlayRef.dispose).toHaveBeenCalled();
+      expect(component['overlayRef']).toBeNull();
+    });
   });
 });

@@ -182,6 +182,26 @@ describe('PeriodPickerComponent', () => {
       expect(component.form.get('present')?.value).toBe(false);
     });
 
+    it('should disable the end control when writing a present period', () => {
+      component.writeValue({
+        start: { year: 2023, month: 6 },
+        end: null,
+        isPresent: true,
+      });
+
+      expect(component.form.get('end')?.disabled).toBe(true);
+    });
+
+    it('should enable the end control when writing a non-present period', () => {
+      component.writeValue({
+        start: { year: 2023, month: 6 },
+        end: { year: 2024, month: 12 },
+        isPresent: false,
+      });
+
+      expect(component.form.get('end')?.enabled).toBe(true);
+    });
+
     it('should register onChange and onTouched', () => {
       const onChangeSpy = jest.fn();
       const onTouchedSpy = jest.fn();

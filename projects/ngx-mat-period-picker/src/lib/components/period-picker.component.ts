@@ -180,6 +180,13 @@ export class PeriodPickerComponent implements ControlValueAccessor {
         },
         { emitEvent: false },
       );
+      // patchValue with emitEvent:false skips the present subscription, so sync the end control here
+      const endControl = this.form.get('end');
+      if (value.isPresent) {
+        endControl?.disable({ emitEvent: false });
+      } else {
+        endControl?.enable({ emitEvent: false });
+      }
     } else {
       this.form.reset(
         { start: null, end: null, present: false },

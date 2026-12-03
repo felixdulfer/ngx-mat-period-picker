@@ -8,6 +8,7 @@ import {
   signal,
   inject,
   computed,
+  OnDestroy,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -75,7 +76,7 @@ import { DisplayFormatService } from '../services/display-format.service';
   ],
   imports: [CommonModule, MatFormFieldModule, MatInputModule, MatIconModule],
 })
-export class YearMonthFieldComponent implements ControlValueAccessor {
+export class YearMonthFieldComponent implements ControlValueAccessor, OnDestroy {
   @ViewChild('fieldRef', { static: true }) fieldRef!: ElementRef;
 
   label = input<string>('Select Year/Month');
@@ -250,6 +251,10 @@ export class YearMonthFieldComponent implements ControlValueAccessor {
       this.overlayRef.dispose();
       this.overlayRef = null;
     }
+  }
+
+  ngOnDestroy(): void {
+    this.closePicker();
   }
 
   writeValue(value: YearMonth | null): void {
