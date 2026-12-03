@@ -27,7 +27,6 @@ import { DisplayFormatService } from '../services/display-format.service';
     <mat-form-field
       appearance="outline"
       class="year-month-field"
-      [disabled]="isDisabled()"
       [class.full-width]="computedFullWidth()"
       [style.width]="
         !computedFullWidth()
