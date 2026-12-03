@@ -94,16 +94,18 @@ export class YearMonthFieldComponent implements ControlValueAccessor {
   clearLabel = input<string>('Clear');
 
   // Width configuration
-  width = input<string | number>('200px');
+  width = input<string | number>('auto');
   fullWidth = input<boolean>(true);
 
   // Computed fullWidth that automatically becomes false when width is set
   computedFullWidth = computed(() => {
     const widthValue = this.width();
-    return widthValue === '200px' ? this.fullWidth() : false;
+    return widthValue === 'auto' ? this.fullWidth() : false;
   });
 
   valueSignal = signal<YearMonth | null>(null);
+  private disabledState = signal(false);
+  isDisabled = computed(() => this.disabled() || this.disabledState());
   private overlayRef: OverlayRef | null = null;
 
   private overlay = inject(Overlay);
@@ -118,7 +120,7 @@ export class YearMonthFieldComponent implements ControlValueAccessor {
   }
 
   openPicker(event: MouseEvent): void {
-    if (this.disabled()) return;
+    if (this.isDisabled()) return;
 
     this.closePicker();
 
@@ -269,8 +271,7 @@ export class YearMonthFieldComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
   setDisabledState(isDisabled: boolean): void {
-    // Handle disabled state if needed
+    this.disabledState.set(isDisabled);
   }
 }

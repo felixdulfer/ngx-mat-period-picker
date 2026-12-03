@@ -84,8 +84,7 @@ describe('YearMonthFieldComponent', () => {
       expect(() => component.openPicker(mockEvent)).not.toThrow();
     });
 
-    it('should not open picker when disabled', () => {
-      // Mock the disabled signal to return true
+    it('should not open picker when disabled via input', () => {
       jest.spyOn(component, 'disabled').mockReturnValue(true);
       const mockEvent = new MouseEvent('click');
       const spy = jest.spyOn(component['overlay'], 'create');
@@ -93,6 +92,20 @@ describe('YearMonthFieldComponent', () => {
       component.openPicker(mockEvent);
 
       expect(spy).not.toHaveBeenCalled();
+    });
+
+    it('should not open picker when disabled via setDisabledState', () => {
+      component.setDisabledState(true);
+      expect(component.isDisabled()).toBe(true);
+      const mockEvent = new MouseEvent('click');
+      const spy = jest.spyOn(component['overlay'], 'create');
+
+      component.openPicker(mockEvent);
+
+      expect(spy).not.toHaveBeenCalled();
+
+      component.setDisabledState(false);
+      expect(component.isDisabled()).toBe(false);
     });
 
     it('should close existing picker before opening new one', () => {
@@ -132,7 +145,7 @@ describe('YearMonthFieldComponent', () => {
 
   describe('Width configuration', () => {
     it('should have default width values', () => {
-      expect(component.width()).toBe('200px');
+      expect(component.width()).toBe('auto');
       expect(component.fullWidth()).toBe(true);
     });
 
@@ -147,12 +160,12 @@ describe('YearMonthFieldComponent', () => {
 
     it('should handle custom width input', () => {
       // Test that the input signal works correctly
-      expect(component.width()).toBe('200px');
+      expect(component.width()).toBe('auto');
     });
 
     it('should handle string width input', () => {
       // Test that the input signal works correctly
-      expect(component.width()).toBe('200px');
+      expect(component.width()).toBe('auto');
     });
 
     it('should handle fullWidth input', () => {
