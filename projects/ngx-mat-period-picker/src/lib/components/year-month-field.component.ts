@@ -16,7 +16,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { CommonModule } from '@angular/common';
 import { YearMonthPickerComponent } from './year-month-picker.component';
 import { YearMonth } from '../types';
 import { DisplayFormatService } from '../services/display-format.service';
@@ -74,7 +73,7 @@ import { DisplayFormatService } from '../services/display-format.service';
       multi: true,
     },
   ],
-  imports: [CommonModule, MatFormFieldModule, MatInputModule, MatIconModule],
+  imports: [MatFormFieldModule, MatInputModule, MatIconModule],
 })
 export class YearMonthFieldComponent implements ControlValueAccessor, OnDestroy {
   @ViewChild('fieldRef', { static: true }) fieldRef!: ElementRef;
