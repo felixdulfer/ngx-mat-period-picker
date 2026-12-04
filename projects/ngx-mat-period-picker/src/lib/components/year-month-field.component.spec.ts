@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Overlay } from '@angular/cdk/overlay';
 import { YearMonthFieldComponent } from './year-month-field.component';
+import { YearMonthPickerComponent } from './year-month-picker.component';
 import { DisplayFormatService } from '../services/display-format.service';
 
 describe('YearMonthFieldComponent', () => {
@@ -118,6 +119,28 @@ describe('YearMonthFieldComponent', () => {
       component.openPicker(mockEvent);
 
       expect(closeSpy).toHaveBeenCalled();
+    });
+
+    it('should forward minYear and maxYear to the picker dialog', () => {
+      jest.spyOn(component, 'minYear').mockReturnValue(2000);
+      jest.spyOn(component, 'maxYear').mockReturnValue(2030);
+      const setMinYearSpy = jest.spyOn(
+        YearMonthPickerComponent.prototype,
+        'setMinYear',
+      );
+      const setMaxYearSpy = jest.spyOn(
+        YearMonthPickerComponent.prototype,
+        'setMaxYear',
+      );
+
+      const mockEvent = new MouseEvent('click');
+      Object.defineProperty(mockEvent, 'currentTarget', {
+        value: fixture.nativeElement,
+      });
+      component.openPicker(mockEvent);
+
+      expect(setMinYearSpy).toHaveBeenCalledWith(2000);
+      expect(setMaxYearSpy).toHaveBeenCalledWith(2030);
     });
   });
 

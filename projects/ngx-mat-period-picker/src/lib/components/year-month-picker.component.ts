@@ -205,8 +205,10 @@ const DEFAULT_MAX_YEAR = 2100;
   ],
 })
 export class YearMonthPickerComponent implements ControlValueAccessor {
-  minYear = input<number | undefined>();
-  maxYear = input<number | undefined>();
+  private _minYear = signal<number | undefined>(undefined);
+  minYear = this._minYear.asReadonly();
+  private _maxYear = signal<number | undefined>(undefined);
+  maxYear = this._maxYear.asReadonly();
   disabled = input<boolean>(false);
   baseYear = input<number | undefined>();
   private _showPresentToggle = signal<boolean>(false);
@@ -404,6 +406,14 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
     // Update the baseYear and reinitialize if needed
     this._baseYear = year;
     this.initializeCurrentStartYear();
+  }
+
+  setMinYear(year: number | undefined): void {
+    this._minYear.set(year);
+  }
+
+  setMaxYear(year: number | undefined): void {
+    this._maxYear.set(year);
   }
 
   setPresentLabel(label: string): void {

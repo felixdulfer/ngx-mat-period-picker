@@ -155,6 +155,33 @@ describe('YearMonthPickerComponent', () => {
     });
   });
 
+  describe('Year bounds configuration', () => {
+    it('should set minYear and maxYear', () => {
+      component.setMinYear(2000);
+      component.setMaxYear(2030);
+      expect(component.minYear()).toBe(2000);
+      expect(component.maxYear()).toBe(2030);
+    });
+
+    it('should respect maxYear in canGoNext', () => {
+      // Next range starts exactly at maxYear -> allowed
+      component.setMaxYear(component.currentStartYear + component.yearsPerPage);
+      expect(component.canGoNext()).toBe(true);
+
+      // Next range would start past maxYear -> blocked
+      component.setMaxYear(component.currentStartYear + component.yearsPerPage - 1);
+      expect(component.canGoNext()).toBe(false);
+    });
+
+    it('should respect minYear in canGoPrev', () => {
+      component.setMinYear(component.currentStartYear);
+      expect(component.canGoPrev()).toBe(false);
+
+      component.setMinYear(component.currentStartYear - 1);
+      expect(component.canGoPrev()).toBe(true);
+    });
+  });
+
   describe('Navigation', () => {
     it('should check if can go previous', () => {
       // Test with default values
