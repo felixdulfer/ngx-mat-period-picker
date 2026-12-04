@@ -222,4 +222,29 @@ describe('YearMonthFieldComponent', () => {
       expect(() => component['closePicker']()).not.toThrow();
     });
   });
+
+  describe('lifecycle', () => {
+    it('should dispose overlay on ngOnDestroy', () => {
+      const mockOverlayRef = { dispose: jest.fn() };
+      component['overlayRef'] = mockOverlayRef as any;
+
+      component.ngOnDestroy();
+
+      expect(mockOverlayRef.dispose).toHaveBeenCalled();
+      expect(component['overlayRef']).toBeNull();
+    });
+
+    it('should dispose the open overlay when the component is destroyed', () => {
+      const mockEvent = new MouseEvent('click');
+      Object.defineProperty(mockEvent, 'currentTarget', {
+        value: fixture.nativeElement,
+      });
+      component.openPicker(mockEvent);
+      expect(component['overlayRef']).not.toBeNull();
+
+      fixture.destroy();
+
+      expect(component['overlayRef']).toBeNull();
+    });
+  });
 });
