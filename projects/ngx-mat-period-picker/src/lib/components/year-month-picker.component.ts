@@ -321,9 +321,10 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
       newStartYear += this.yearsPerPage;
     }
 
-    // Ensure the new start year is within valid bounds
+    // Ensure the new start year is within valid bounds (same rule as canGoNext:
+    // a range starting exactly at maxYear is still valid)
     const maxYear = this.maxYear() || DEFAULT_MAX_YEAR;
-    if (newStartYear + this.yearsPerPage <= maxYear) {
+    if (newStartYear <= maxYear) {
       this.currentStartYear = newStartYear;
     }
   }

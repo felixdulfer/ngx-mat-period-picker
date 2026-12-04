@@ -418,6 +418,17 @@ describe('YearMonthPickerComponent', () => {
       expect(component.currentStartYear).toBe(2020);
       expect(component.rangeLabel).toBe('2020 - 2031');
     });
+
+    it('should navigate to the interval containing a year equal to maxYear', () => {
+      fixture.componentRef.setInput('maxYear', 2100);
+
+      component.writeValue({ year: 2100, month: 6 });
+
+      // The interval containing 2100 is 2092-2103; the old guard rejected it
+      // because 2092 + 12 > maxYear, leaving the picker on the wrong range
+      expect(component.currentStartYear).toBe(2092);
+      expect(component.rangeLabel).toBe('2092 - 2103');
+    });
   });
 
   describe('baseYear functionality', () => {
