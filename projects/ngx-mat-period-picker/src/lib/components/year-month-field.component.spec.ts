@@ -40,41 +40,38 @@ describe('YearMonthFieldComponent', () => {
     });
   });
 
-  describe('getDisplayValue', () => {
+  describe('displayValue', () => {
     it('should display formatted values correctly', () => {
-      const testValue = { year: 2023, month: 6 };
-      expect(component.getDisplayValue(testValue)).toBe('June 2023');
+      component.writeValue({ year: 2023, month: 6 });
+      expect(component.displayValue()).toBe('June 2023');
     });
 
     it('should handle null values', () => {
-      expect(component.getDisplayValue(null)).toBe('');
+      expect(component.displayValue()).toBe('');
     });
 
     it('should handle year-only values', () => {
-      const testValue = { year: 2023, month: null };
-      expect(component.getDisplayValue(testValue)).toBe('2023');
+      component.writeValue({ year: 2023, month: null });
+      expect(component.displayValue()).toBe('2023');
     });
 
     it('should show present label when presentValue is true', () => {
-      // Mock the presentValue signal to return true
-      jest.spyOn(component, 'presentValue').mockReturnValue(true);
-      jest.spyOn(component, 'presentLabel').mockReturnValue('Current');
-      const testValue = { year: 2023, month: 6 };
-      expect(component.getDisplayValue(testValue)).toBe('Current');
+      fixture.componentRef.setInput('presentValue', true);
+      fixture.componentRef.setInput('presentLabel', 'Current');
+      component.writeValue({ year: 2023, month: 6 });
+      expect(component.displayValue()).toBe('Current');
     });
 
     it('should show present label even with null value when presentValue is true', () => {
-      // Mock the presentValue signal to return true
-      jest.spyOn(component, 'presentValue').mockReturnValue(true);
-      jest.spyOn(component, 'presentLabel').mockReturnValue('Present');
-      expect(component.getDisplayValue(null)).toBe('Present');
+      fixture.componentRef.setInput('presentValue', true);
+      expect(component.displayValue()).toBe('Present');
     });
 
     it('should use displayFormatService for formatting', () => {
-      const testValue = { year: 2023, month: 6 };
       const spy = jest.spyOn(displayFormatService, 'formatYearMonth');
-      component.getDisplayValue(testValue);
-      expect(spy).toHaveBeenCalledWith(testValue);
+      component.writeValue({ year: 2023, month: 6 });
+      expect(component.displayValue()).toBe('June 2023');
+      expect(spy).toHaveBeenCalledWith({ year: 2023, month: 6 });
     });
   });
 
