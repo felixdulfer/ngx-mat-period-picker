@@ -59,13 +59,11 @@ describe('YearMonthPickerComponent', () => {
       const testValue = { year: 2023, month: 6 };
       component.writeValue(testValue);
       expect(component.valueSignal()).toEqual(testValue);
-      expect(component.originalValue).toEqual(testValue);
     });
 
     it('should handle writeValue with null', () => {
       component.writeValue(null);
       expect(component.valueSignal()).toBeNull();
-      expect(component.originalValue).toBeNull();
     });
 
     it('should register onChange and onTouched', () => {
@@ -288,18 +286,6 @@ describe('YearMonthPickerComponent', () => {
       component.writeValue(null);
       component.setPresentValue(true);
       expect(component.hasValue()).toBe(true);
-    });
-
-    it('should check if has changes', () => {
-      const originalValue = { year: 2023, month: 6 };
-      component.writeValue(originalValue);
-
-      // No changes initially
-      expect(component.hasChanges()).toBe(false);
-
-      // Make a change
-      component.valueSignal.set({ year: 2024, month: 6 });
-      expect(component.hasChanges()).toBe(true);
     });
 
     it('should check if has value with year and month', () => {

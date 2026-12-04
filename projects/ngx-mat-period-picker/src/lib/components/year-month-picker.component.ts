@@ -235,7 +235,6 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
   presentValueChange = output<boolean>();
 
   valueSignal = signal<YearMonth | null>(null);
-  originalValue: YearMonth | null = null;
 
   private monthLabelService = inject(MonthLabelService);
   constructor() {
@@ -300,7 +299,6 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
 
   writeValue(_value: YearMonth | null): void {
     this.valueSignal.set(_value);
-    this.originalValue = _value;
 
     // If a year is selected/pre-filled, set the currentStartYear to show the interval containing that year
     if (_value?.year) {
@@ -430,19 +428,6 @@ export class YearMonthPickerComponent implements ControlValueAccessor {
   hasValue(): boolean {
     const value = this.valueSignal();
     return !!(value && value.year) || this.presentValue();
-  }
-
-  hasChanges(): boolean {
-    const currentValue = this.valueSignal();
-    const original = this.originalValue;
-
-    if (!currentValue && !original) return false;
-    if (!currentValue || !original) return true;
-
-    return (
-      currentValue.year !== original.year ||
-      currentValue.month !== original.month
-    );
   }
 
   clear(): void {
