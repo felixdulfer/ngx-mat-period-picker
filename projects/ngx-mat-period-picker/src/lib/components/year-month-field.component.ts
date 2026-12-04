@@ -42,7 +42,7 @@ import { DisplayFormatService } from '../services/display-format.service';
       <mat-label>{{ label() }}</mat-label>
       <input
         matInput
-        [value]="getDisplayValue(valueSignal())"
+        [value]="displayValue()"
         [placeholder]="placeholder()"
         readonly
       />
@@ -112,13 +112,13 @@ export class YearMonthFieldComponent implements ControlValueAccessor, OnDestroy 
   private overlay = inject(Overlay);
   private displayFormatService = inject(DisplayFormatService);
 
-  getDisplayValue(value: YearMonth | null): string {
-    // If present is true, show "Present" instead of the value
+  // If present is true, show the present label instead of the value
+  displayValue = computed(() => {
     if (this.presentValue()) {
       return this.presentLabel();
     }
-    return this.displayFormatService.formatYearMonth(value);
-  }
+    return this.displayFormatService.formatYearMonth(this.valueSignal());
+  });
 
   openPicker(event: MouseEvent): void {
     if (this.isDisabled()) return;
