@@ -18,7 +18,10 @@ export class LocaleService {
   constructor() {
     // Get the default locale from Angular's locale system
     const angularLocale = inject(LOCALE_ID, { optional: true });
-    const localizeLocale = (globalThis as any).$localize?.locale;
+    // $localize is a global injected by @angular/localize at runtime, if present
+    const localizeLocale = (
+      globalThis as { $localize?: { locale?: string } }
+    ).$localize?.locale;
 
     // Use Angular's LOCALE_ID, then $localize.locale, then fallback to 'en-US'
     const defaultLocale = angularLocale || localizeLocale || 'en-US';
