@@ -65,7 +65,7 @@
     "angular-eslint": "^22.8.0",
     "commitizen": "^4.3.2",
     "conventional-changelog-angular": "^9.4.0",
-    "cz-conventional-changelog": "^3.3.0",
+    "cz-conventional-changelog": "^5.0.0",
     "eslint": "^10.15.0",
     "gh-pages": "^6.3.0",
     "globals": "^17.14.0",
