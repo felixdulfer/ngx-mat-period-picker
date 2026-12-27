@@ -1,4 +1,5 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
+import type { WritableSignal } from '@angular/core';
 import { LocaleConfig } from '../types';
 import { LOCALE_CONFIG } from '../config/locale.config';
 import { LOCALE_ID } from '@angular/core';
@@ -13,7 +14,8 @@ import { LOCALE_ID } from '@angular/core';
 export class LocaleService {
   private readonly defaultConfig: Required<LocaleConfig>;
 
-  private config: Required<LocaleConfig>;
+  // Signal so computeds that read the locale (e.g. the field's displayValue) re-evaluate on setLocaleConfig
+  private readonly config: WritableSignal<Required<LocaleConfig>>;
 
   constructor() {
     // Get the default locale from Angular's locale system
@@ -31,15 +33,14 @@ export class LocaleService {
     // Try to get the configured locale from the injection token
     const injectedConfig = inject(LOCALE_CONFIG, { optional: true });
 
+    this.config = signal(this.defaultConfig);
     if (injectedConfig) {
       // Merge injected config with defaults, but only override locale if explicitly provided
-      this.config = {
+      this.config.set({
         ...this.defaultConfig,
         ...injectedConfig,
         locale: injectedConfig.locale ?? this.defaultConfig.locale,
-      };
-    } else {
-      this.config = this.defaultConfig;
+      });
     }
   }
 
@@ -49,11 +50,11 @@ export class LocaleService {
    */
   setLocaleConfig(config: Partial<LocaleConfig>): void {
     // Same merge rule as the constructor: a partial config must not reset the locale
-    this.config = {
+    this.config.set({
       ...this.defaultConfig,
       ...config,
-      locale: config.locale ?? this.config.locale,
-    };
+      locale: config.locale ?? this.config().locale,
+    });
   }
 
   /**
@@ -61,7 +62,7 @@ export class LocaleService {
    * @returns The current locale configuration
    */
   getLocaleConfig(): LocaleConfig {
-    return { ...this.config };
+    return { ...this.config() };
   }
 
   /**
@@ -69,7 +70,7 @@ export class LocaleService {
    * @returns The current locale string
    */
   getLocale(): string {
-    return this.config.locale;
+    return this.config().locale;
   }
 
   /**
@@ -77,7 +78,7 @@ export class LocaleService {
    * @returns True if the configured locale should be used, false to fall back to browser default
    */
   shouldUseConfiguredLocale(): boolean {
-    return this.config.useConfiguredLocale;
+    return this.config().useConfiguredLocale;
   }
 
   /**

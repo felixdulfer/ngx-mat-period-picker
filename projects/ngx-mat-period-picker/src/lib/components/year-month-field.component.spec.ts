@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Overlay } from '@angular/cdk/overlay';
 import { YearMonthFieldComponent } from './year-month-field.component';
 import { DisplayFormatService } from '../services/display-format.service';
+import { LocaleService } from '../services/locale.service';
 
 describe('YearMonthFieldComponent', () => {
   let component: YearMonthFieldComponent;
@@ -44,6 +45,16 @@ describe('YearMonthFieldComponent', () => {
     it('should display formatted values correctly', () => {
       component.writeValue({ year: 2023, month: 6 });
       expect(component.displayValue()).toBe('June 2023');
+    });
+
+    it('should update the display when the locale changes at runtime', () => {
+      const localeService = TestBed.inject(LocaleService);
+      component.writeValue({ year: 2023, month: 6 });
+      expect(component.displayValue()).toBe('June 2023');
+
+      localeService.setLocaleConfig({ locale: 'de-DE' });
+
+      expect(component.displayValue()).toBe('Juni 2023');
     });
 
     it('should handle null values', () => {
