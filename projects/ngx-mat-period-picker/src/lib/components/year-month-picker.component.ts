@@ -12,7 +12,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { CommonModule } from '@angular/common';
 import { YearMonth } from '../types';
 import { MonthLabelService } from '../services/month-label.service';
 
@@ -196,7 +195,6 @@ const DEFAULT_MAX_YEAR = 2100;
     },
   ],
   imports: [
-    CommonModule,
     MatButtonModule,
     MatCardModule,
     MatIconModule,
