@@ -1,3 +1,10 @@
+## [0.22.10](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.9...v0.22.10) (2026-12-30)
+
+
+### Performance Improvements
+
+* **year-month-field:** compute display value instead of template method call ([#79](https://github.com/felixdulfer/ngx-mat-period-picker/issues/79)) ([92c2f15](https://github.com/felixdulfer/ngx-mat-period-picker/commit/92c2f153d0503dcf3a427c42b593f0d4651d4270))
+
 ## [0.22.9](https://github.com/felixdulfer/ngx-mat-period-picker/compare/v0.22.8...v0.22.9) (2026-12-27)
 
 
